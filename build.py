@@ -52,9 +52,10 @@ def read_meta(folder_path):
     with open(path, 'r', encoding='utf-8') as f:
         try:
             return json.load(f)
-        except json.JSONDecodeError:
-            print(f"Warning: invalid JSON in {path}")
-            return {}
+        except json.JSONDecodeError as e:
+            # Stop rather than publish the site without this folder's settings.
+            short = os.path.relpath(path, os.path.dirname(os.path.abspath(__file__)))
+            raise ValueError(f"{short} has a formatting error ({e}). Fix it, then try again.")
 
 
 def _list_images(directory):

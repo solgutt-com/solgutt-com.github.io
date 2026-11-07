@@ -387,7 +387,10 @@ class Handler(SimpleHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(body)
         elif self.path == "/__tree":
-            self.send_json(200, tree())
+            try:
+                self.send_json(200, tree())
+            except ValueError as e:
+                self.send_json(400, {"ok": False, "error": str(e)})
         else:
             super().do_GET()
 
@@ -981,8 +984,10 @@ EDITOR = r"""<!DOCTYPE html>
   document.addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key === 's') { e.preventDefault(); if (dirty) save(); } });
   addEventListener('beforeunload', e => { if (dirty) e.preventDefault(); });
 
-  fetch('/__tree').then(r => r.json()).then(tree => { data = tree; open(data.path, true); })
-    .catch(() => setStatus('Could not load the collections. Is edit.py still running?', true));
+  fetch('/__tree').then(r => r.json()).then(tree => {
+    if (tree.error) return setStatus(tree.error, true);
+    data = tree; open(data.path, true);
+  }).catch(() => setStatus('Could not load the collections. Is edit.py still running?', true));
 </script>
 </body>
 </html>

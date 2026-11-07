@@ -1116,12 +1116,19 @@ ${seam(53, "var(--spring)", "var(--spring)", ["var(--pollen)", "color-mix(in srg
     return lines.join("\n");
   }
   let db = null, user = null, uid = null, writable = true;
+  /* On solgutt.com there's nowhere to save a request, so it goes out as an email from the visitor's own mail app. */
+  const mail = document.createElement("a");
+  mail.className = "btn"; mail.id = "r-mail"; mail.textContent = "Email it to Solomon";
+  $("r-copy").before(mail);
   function showResult(saved, d) {
     $("r-title").textContent = saved ? "Request sent." : "Your request is ready to send.";
     $("r-body").textContent = saved
       ? "Solomon will see it and reply within two days. You can also copy it and send it by text or email."
-      : "This page couldn't save it for you. Copy the message below and send it to Solomon by text or email.";
+      : "Press Email it to Solomon to send it from your email app, or copy it and send it by text.";
     $("r-msg").value = compose(d);
+    mail.hidden = saved;
+    mail.href = "mailto:solgutt@proton.me?subject=" + encodeURIComponent("Put It On Paper session request") + "&body=" + encodeURIComponent(compose(d));
+    $("r-copy").className = saved ? "btn" : "linkbtn";
     $("r-about").hidden = saved;
     $("r-copy").textContent = "Copy message";
     form.hidden = true; $("result").hidden = false;

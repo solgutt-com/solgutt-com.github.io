@@ -4,6 +4,11 @@
 
 ## 2026-11-07
 
+### Fixes from the code audit
+- Put It On Paper: on solgutt.com the request form had nowhere to save a request, so visitors were only told to copy it. It now offers **Email it to Solomon**, which opens their mail app with the request filled in; copying is still there
+- A formatting mistake in any `collections.json` now stops the build (and shows in the editor) instead of quietly dropping that folder's settings from the site
+- Removed `compress_images.py`, unused since Add photos took over (it also wrote PNGs as JPEG data)
+
 ### Film palette for the photography pages
 - Every photography page now uses the film palette sampled from the rolls: a darkroom of warm black deepening to oxblood, linen text, saffron accents, and soft staggered light-leak seams under each heading and between collections
 - Each page ends in a saffron-to-sun footer with the menu; the gallery viewer stays a pure darkroom
