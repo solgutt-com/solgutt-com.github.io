@@ -73,4 +73,4 @@ shelf, added) and write the note underneath with `##` headings, paragraphs and `
 Then press **Publish** in the editor: it rebuilds `library-data.js` and puts it live.
 Without the editor: `python3 build_library.py`, then commit `library` and `library-data.js` and push.
 Everything in `library/` is public, so keep private notes out of it.
-The page's look lives in `library.css` (Federo, Cormorant Garamond and Courier Prime).
+The page's look lives in `library.css` (Federo, Cormorant Garamond and Courier Prime), and its stained-glass panel is an SVG drawn inline in `library.html`.
