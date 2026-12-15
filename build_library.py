@@ -8,6 +8,8 @@ Run:  python3 build_library.py   (the editor's Publish runs it for you)
 
 Front matter fields (all optional except title):
   title, authors, year, venue, link, type, topics: [a, b], sectors: [a, b], shelf, added
+Notes copied from a media library work too: creator, publisher, genres and tags stand in for
+authors, venue and topics.
 The body can use ## headings, paragraphs, "- " bullet lists, **bold**, *italic* and [links](https://...).
 """
 import json, os, re
@@ -84,12 +86,12 @@ def build():
         notes.append({
             "id":      name[:-3],
             "title":   meta["title"],
-            "authors": meta.get("authors", ""),
+            "authors": meta.get("authors") or meta.get("creator", ""),
             "year":    str(meta.get("year", "")),
-            "venue":   meta.get("venue", ""),
+            "venue":   meta.get("venue") or meta.get("publisher", ""),
             "link":    link if re.match(r"https?://", link) else "",
             "type":    meta.get("type", ""),
-            "topics":  meta.get("topics") or [],
+            "topics":  meta.get("topics") or (meta.get("genres") or []) + (meta.get("tags") or []),
             "sectors": meta.get("sectors") or [],
             "shelf":   meta.get("shelf", ""),
             "added":   meta.get("added", ""),
