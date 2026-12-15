@@ -4,11 +4,12 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Library — Solomon Guttmann</title>
+    <title>Solomon's Library — Solomon Guttmann</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="library.css">
   </head>
 
-  <body>
+  <body class="reading-room">
 
     <header class="masthead">
       <a href="index.html" class="wordmark">Solomon Guttmann</a>
@@ -21,39 +22,79 @@
       </nav>
     </header>
 
-    <main class="page">
+    <main class="room">
 
-      <!-- The shelves: every note, with a search and a shelf filter -->
-      <section id="shelves-view">
-        <div class="page-head">
-          <h1 class="display">Library</h1>
-          <p class="lede">Notes on things worth knowing: papers, articles and finds, summarised as I read them.</p>
+      <!-- The catalogue: every note as a typed index card, with a search and the shelves -->
+      <section id="catalogue-view">
+        <div class="window-wrap">
+          <svg class="window" viewBox="0 0 400 300" role="img" aria-label="A stained-glass window: a rising sun over lily stems">
+            <defs>
+              <clipPath id="arch"><path d="M30 300V140A170 120 0 0 1 370 140V300Z"/></clipPath>
+              <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#EDC46A"/>
+                <stop offset=".42" stop-color="#C98A3C"/>
+                <stop offset=".5" stop-color="#4E8A74"/>
+                <stop offset="1" stop-color="#244C40"/>
+              </linearGradient>
+              <radialGradient id="sun" cx="200" cy="140" r="170" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#FFF4C8"/>
+                <stop offset=".35" stop-color="#FFE7A0" stop-opacity=".7"/>
+                <stop offset="1" stop-color="#FFE7A0" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <g clip-path="url(#arch)">
+              <rect width="400" height="300" fill="url(#glass)"/>
+              <rect x="143" y="140" width="114" height="160" fill="#6FA08A" opacity=".35"/>
+              <path d="M140 140a60 60 0 0 1 120 0Z" fill="#F6DE95"/>
+              <rect class="glow" width="400" height="300" fill="url(#sun)"/>
+              <g fill="none" stroke="#1C1912" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M30 140H370M143 140V300M257 140V300"/>
+                <path d="M140 140a60 60 0 0 1 120 0"/>
+                <path d="M200 80V20M157.6 97.6 110 40M242.4 97.6 290 40M140 140 60 70M260 140 340 70M146 120 40 110M254 120 360 110"/>
+                <!-- lily stems in the whiplash line -->
+                <path d="M80 300C80 250 128 240 110 205S72 168 104 150"/>
+                <path d="M320 300C320 250 272 240 290 205S328 168 296 150"/>
+                <path d="M200 300C182 262 222 238 200 206S186 176 200 160"/>
+                <path d="M110 205C128 200 136 186 132 172M290 205C272 200 264 186 268 172"/>
+                <path d="M190 172C176 168 170 156 176 146M210 172C224 168 230 156 224 146"/>
+                <path d="M104 150c-8-6-8-16 0-22 8 6 8 16 0 22ZM296 150c-8-6-8-16 0-22 8 6 8 16 0 22ZM200 160c-9-7-9-18 0-25 9 7 9 18 0 25Z" fill="#E4A3A0"/>
+              </g>
+            </g>
+            <path d="M30 300V140A170 120 0 0 1 370 140V300" fill="none" stroke="#C29A45" stroke-width="7"/>
+            <path d="M22 300V140A178 128 0 0 1 378 140V300" fill="none" stroke="#3A2216" stroke-width="5"/>
+          </svg>
+          <h1 class="room-title">Solomon's Library</h1>
+          <p class="room-lede">Notes on books, films, music, papers and other finds worth keeping.</p>
+          <svg class="whiplash" viewBox="0 0 180 24" aria-hidden="true"><path d="M4 12C40 12 52 2 70 8S82 22 90 12 102 2 110 8 128 22 176 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
         </div>
 
-        <div class="lib-tools">
-          <label class="lib-search">
-            <span class="visually-hidden">Search the library</span>
-            <input type="search" id="lib-q" placeholder="Search titles, authors, topics" autocomplete="off">
-          </label>
-          <div class="lib-shelves" id="lib-shelves" role="group" aria-label="Shelves"></div>
+        <div class="catalogue">
+          <div class="catalogue-head">
+            <label class="holder">
+              <span class="visually-hidden">Search the catalogue</span>
+              <input type="search" id="q" placeholder="Search by title, author or subject" autocomplete="off">
+            </label>
+            <div class="drawers" id="drawers" role="group" aria-label="Shelves"></div>
+          </div>
+          <p class="count" id="count" aria-live="polite"></p>
+          <ul class="idx-cards" id="cards"></ul>
         </div>
-
-        <p class="lib-count muted" id="lib-count" aria-live="polite"></p>
-        <ul class="lib-list" id="lib-list"></ul>
       </section>
 
-      <!-- One note, opened -->
-      <article id="note-view" class="lib-note" hidden>
-        <nav class="trail" aria-label="Breadcrumb">
-          <a href="library.html">Library</a>
-          <span class="trail-sep" aria-hidden="true">/</span>
-          <a id="note-shelf" href="library.html"></a>
-        </nav>
-        <h1 class="lib-note-title" id="note-title"></h1>
-        <p class="lib-note-meta" id="note-meta"></p>
-        <p id="note-link-wrap" hidden><a class="text-link" id="note-link" target="_blank" rel="noopener">Read the original</a></p>
-        <ul class="lib-tags" id="note-tags" aria-label="Topics"></ul>
-        <div class="lib-note-body" id="note-body"></div>
+      <!-- One note, open on the reading table -->
+      <article id="note-view" class="reading" hidden>
+        <a class="back" id="back" href="library.html">Back to the catalogue</a>
+        <div class="sheet">
+          <div class="idx">
+            <span class="idx-call" id="note-shelf"></span>
+            <h1 class="idx-title" id="note-title"></h1>
+            <p class="idx-by" id="note-by"></p>
+            <p class="idx-year" id="note-venue"></p>
+            <p class="tracings" id="note-tracings"></p>
+            <p class="tracings" id="note-link-wrap" hidden><a id="note-link" target="_blank" rel="noopener">Read the original</a></p>
+          </div>
+          <div class="note-body" id="note-body"></div>
+        </div>
       </article>
 
     </main>
@@ -76,9 +117,9 @@
     <script src="site.js"></script>
     <script>
       const params = new URLSearchParams(location.search);
-      const shelfName = id => (libraryShelves.find(s => s.id === id) || {}).name || 'New arrivals';
+      const shelved = n => libraryShelves.some(s => s.id === n.shelf);
+      const shelfName = n => shelved(n) ? libraryShelves.find(s => s.id === n.shelf).name : 'New arrivals';
       const label = tag => tag.replace(/-/g, ' ');
-      const metaLine = n => [n.authors, n.venue || n.year].filter(Boolean).join(' · ');
 
       // **bold**, *italic* and [text](https://link) inside a line of a note, built as
       // elements so nothing in a note is ever read as HTML.
@@ -90,7 +131,7 @@
           if (m.index > last) out.push(text.slice(last, m.index));
           if (m[1]) out.push(h('strong', {}, m[1]));
           else if (m[2]) out.push(h('em', {}, m[2]));
-          else out.push(h('a', { class: 'text-link', href: m[4], target: '_blank', rel: 'noopener' }, m[3]));
+          else out.push(h('a', { href: m[4], target: '_blank', rel: 'noopener' }, m[3]));
           last = re.lastIndex;
         }
         out.push(text.slice(last));
@@ -98,22 +139,24 @@
       }
 
       const note = params.get('note') && libraryNotes.find(n => n.id === params.get('note'));
-      note ? showNote(note) : showShelves();
+      note ? showNote(note) : showCatalogue();
 
       function showNote(n) {
-        document.title = `${n.title} — Library — Solomon Guttmann`;
-        document.getElementById('shelves-view').hidden = true;
+        document.title = `${n.title} — Solomon's Library`;
+        document.getElementById('catalogue-view').hidden = true;
         document.getElementById('note-view').hidden = false;
-        const shelf = document.getElementById('note-shelf');
-        shelf.textContent = shelfName(n.shelf);
-        shelf.href = 'library.html?shelf=' + encodeURIComponent(n.shelf || '');
+        document.getElementById('back').href = 'library.html' + (shelved(n) ? '?shelf=' + encodeURIComponent(n.shelf) : '');
+        document.getElementById('note-shelf').textContent = shelfName(n);
         document.getElementById('note-title').textContent = n.title;
-        document.getElementById('note-meta').textContent = metaLine(n);
+        document.getElementById('note-by').textContent = n.authors;
+        document.getElementById('note-venue').textContent = n.venue || n.year;
+        // Subjects listed the way a catalogue card traces them: 1. First. 2. Second.
+        if (n.topics.length) document.getElementById('note-tracings').textContent =
+          'Subjects: ' + n.topics.map((t, i) => `${i + 1}. ${label(t)[0].toUpperCase() + label(t).slice(1)}.`).join(' ');
         if (n.link) {
           document.getElementById('note-link').href = n.link;
           document.getElementById('note-link-wrap').hidden = false;
         }
-        document.getElementById('note-tags').append(...n.topics.map(t => h('li', {}, label(t))));
         const body = document.getElementById('note-body');
         for (const b of n.body) {
           if (b.h) body.append(h('h2', {}, b.h));
@@ -122,39 +165,48 @@
         }
       }
 
-      function showShelves() {
-        const q = document.getElementById('lib-q');
-        const list = document.getElementById('lib-list');
-        const count = document.getElementById('lib-count');
-        const bar = document.getElementById('lib-shelves');
+      function showCatalogue() {
+        const q = document.getElementById('q');
+        const cards = document.getElementById('cards');
+        const count = document.getElementById('count');
+        const bar = document.getElementById('drawers');
         let shelf = params.get('shelf') || '';
 
-        // Only shelves that hold something, in the order of shelves.json, then anything unshelved.
-        const used = new Set(libraryNotes.map(n => libraryShelves.some(s => s.id === n.shelf) ? n.shelf : ''));
-        const shelves = [{ id: '', name: 'Everything' }, ...libraryShelves.filter(s => used.has(s.id))];
-        if (used.has('')) shelves.push({ id: '~', name: 'New arrivals' });
-        const chips = shelves.map(s => {
-          const b = h('button', { type: 'button', 'aria-pressed': String(s.id === shelf) }, s.name);
+        // A drawer for every shelf that holds something, in the order of shelves.json, then New arrivals.
+        const shelfOf = n => shelved(n) ? n.shelf : '~';
+        const used = new Set(libraryNotes.map(shelfOf));
+        const drawers = [{ id: '', name: 'All' }, ...libraryShelves.filter(s => used.has(s.id))];
+        if (used.has('~')) drawers.push({ id: '~', name: 'New arrivals' });
+        if (drawers.length < 3) bar.style.display = 'none';   // one shelf or none: nothing to choose between
+        if (!libraryNotes.length) document.querySelector('.catalogue-head').style.display = 'none';
+        const buttons = drawers.map(s => {
+          const b = h('button', { type: 'button' }, s.name);
           b.addEventListener('click', () => { shelf = s.id; render(); });
           bar.append(b);
           return [s.id, b];
         });
 
-        const shelfOf = n => libraryShelves.some(s => s.id === n.shelf) ? n.shelf : '~';
-        const haystack = n => [n.title, n.authors, n.venue, n.year, ...n.topics.map(label), shelfName(n.shelf)].join(' ').toLowerCase();
+        const haystack = n => [n.title, n.authors, n.venue, n.year, ...n.topics.map(label), shelfName(n)].join(' ').toLowerCase();
 
         function render() {
-          chips.forEach(([id, b]) => b.setAttribute('aria-pressed', String(id === shelf)));
+          buttons.forEach(([id, b]) => b.setAttribute('aria-pressed', String(id === shelf)));
           const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
           const hits = libraryNotes.filter(n => (!shelf || shelfOf(n) === shelf) && words.every(w => haystack(n).includes(w)));
-          list.replaceChildren(...hits.map(n => h('li', {},
-            h('a', { href: 'library.html?note=' + encodeURIComponent(n.id) },
-              h('span', { class: 'lib-item-title' }, n.title),
-              h('span', { class: 'lib-item-meta' }, metaLine(n)),
-              h('span', { class: 'lib-item-shelf' }, shelfName(n.shelf))))));
-          count.textContent = !libraryNotes.length ? 'Nothing on the shelves yet.'
-            : hits.length ? `${hits.length} ${hits.length === 1 ? 'note' : 'notes'}`
-            : 'Nothing matches that search.';
+          cards.replaceChildren(...hits.map(n => h('li', {},
+            h('a', { class: 'idx', href: 'library.html?note=' + encodeURIComponent(n.id) },
+              h('span', { class: 'idx-call' }, shelfName(n)),
+              h('span', { class: 'idx-title' }, h('span', {}, n.title)),
+              h('span', { class: 'idx-by' }, n.authors),
+              h('span', { class: 'idx-year' }, n.year)))));
+          if (!libraryNotes.length) {
+            cards.append(h('li', { class: 'idx empty' },
+              h('span', { class: 'idx-call' }, 'New arrivals'),
+              h('span', { class: 'idx-title' }, 'No cards filed yet'),
+              h('span', { class: 'idx-by' }, 'The first notes are being catalogued and will be filed here soon.')));
+          }
+          count.textContent = !libraryNotes.length ? ''
+            : hits.length ? `${hits.length} ${hits.length === 1 ? 'card' : 'cards'} in the catalogue`
+            : 'No cards match that search.';
           const url = new URL(location);
           shelf ? url.searchParams.set('shelf', shelf) : url.searchParams.delete('shelf');
           history.replaceState(null, '', url);
