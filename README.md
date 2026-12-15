@@ -61,3 +61,13 @@ The page at solgutt.com/put-it-on-paper/ lives in `put-it-on-paper/`. To change 
 **Edit Put It On Paper** in the editor, then **Edit page**, type, **Save**, and **Publish** as usual.
 Its brand, plan, sources and original photos are in the `Put it on Paper` folder (not published);
 see the README there.
+
+## Library
+
+The Library tab (solgutt.com/library.html) shows notes from the `library/` folder:
+`library/notes/` holds one Markdown file per entry and `library/shelves.json` lists the shelves.
+To add an entry, copy any note in `library/notes/`, change its front matter (title, authors, year,
+venue, link, topics, shelf, added) and write the note underneath with `##` headings, paragraphs and
+`- ` bullets. Then press **Publish** in the editor: it rebuilds `library-data.js` and puts it live.
+Without the editor: `python3 build_library.py`, then commit `library` and `library-data.js` and push.
+Everything in `library/` is public, so keep private notes out of it.

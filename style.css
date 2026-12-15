@@ -739,6 +739,63 @@ body.darkroom {
   min-height: 1.4em;
 }
 
+/* ─── Library: notes on shelves, with a search ─── */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.lib-tools { display: grid; gap: 16px; padding-top: 32px; }
+.lib-search input {
+  width: min(100%, 480px);
+  font: inherit;
+  color: var(--text);
+  background: var(--raised);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  padding: 10px 14px;
+}
+.lib-search input::placeholder { color: var(--muted); font-style: italic; }
+.lib-search input:focus { outline: none; border-color: var(--accent); }
+
+.lib-shelves { display: flex; flex-wrap: wrap; gap: 8px; }
+.lib-shelves button {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: var(--t-small);
+  color: var(--muted);
+  padding: 5px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+}
+.lib-shelves button:hover { color: var(--text); border-color: var(--muted); }
+.lib-shelves button[aria-pressed="true"] { color: var(--night); background: var(--saffron); border-color: var(--saffron); }
+
+.lib-count { font-size: var(--t-small); font-style: italic; padding: 24px 0 8px; }
+
+.lib-list { list-style: none; border-top: 1px solid var(--rule); }
+.lib-list li { border-bottom: 1px solid var(--rule); }
+.lib-list a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 32px;
+  padding: 18px 0;
+  text-decoration: none;
+}
+.lib-item-title { font-family: var(--sans); font-weight: 800; font-size: var(--t-h3); line-height: 1.2; transition: color .2s ease; }
+.lib-item-meta { grid-row: 2; font-style: italic; font-size: var(--t-small); color: var(--muted); }
+.lib-item-shelf { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-family: var(--sans); font-weight: 500; font-size: var(--t-small); color: var(--muted); }
+.lib-list a:hover .lib-item-title { color: var(--accent); }
+
+.lib-note { max-width: 72ch; }
+.lib-note-title { font-family: var(--sans); font-weight: 800; font-size: var(--t-h2); line-height: 1.05; margin-top: 24px; }
+.lib-note-meta { font-style: italic; color: var(--muted); margin-top: 12px; }
+.lib-note > p:not(.lib-note-meta) { margin-top: 12px; }
+.lib-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 20px; }
+.lib-tags li { font-family: var(--sans); font-weight: 500; font-size: var(--t-small); color: var(--muted); padding: 2px 10px; border: 1px solid var(--rule); border-radius: 999px; }
+.lib-note-body { margin-top: 32px; border-top: 1px solid var(--rule); line-height: 1.6; }
+.lib-note-body h2 { font-family: var(--sans); font-weight: 800; font-size: var(--t-h3); margin: 32px 0 10px; }
+.lib-note-body p + p { margin-top: 12px; }
+.lib-note-body ul { padding-left: 1.2em; display: grid; gap: 6px; }
+.lib-note-body li::marker { color: var(--accent); }
+
 /* ─── Small screens ─── */
 @media (max-width: 860px) {
   .home-hero { grid-template-columns: 1fr; }
@@ -771,4 +828,6 @@ body.darkroom {
   .cv-dates { text-align: left; }
   .skills { grid-template-columns: 1fr; gap: 4px; }
   .skills dd { margin-bottom: 12px; }
+  .lib-list a { grid-template-columns: 1fr; }
+  .lib-item-shelf { grid-row: auto; grid-column: auto; }
 }

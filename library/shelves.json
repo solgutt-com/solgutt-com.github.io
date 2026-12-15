@@ -1,0 +1,44 @@
+[
+  {
+    "id": "wells",
+    "name": "Well and Borehole Emissions",
+    "blurb": "Hidden greenhouse gas pathways through wells and boreholes",
+    "collection": "Levintal Lab"
+  },
+  {
+    "id": "desert",
+    "name": "Desert soils and carbon",
+    "blurb": "How the driest soils breathe CO2, and how to measure it",
+    "collection": "Levintal Lab"
+  },
+  {
+    "id": "recharge",
+    "name": "Recharge and reuse",
+    "blurb": "Refilling aquifers through farmland, and what it does to nitrogen",
+    "collection": "Levintal Lab"
+  },
+  {
+    "id": "wetlands",
+    "name": "Wetlands and floods",
+    "blurb": "Nature-based solutions: carbon sinks or methane sources?",
+    "collection": "Levintal Lab"
+  },
+  {
+    "id": "miyawaki",
+    "name": "Miyawaki forests",
+    "blurb": "Tiny dense forests for cooler cities, and what they might do for water",
+    "collection": "Urban trees"
+  },
+  {
+    "id": "sensors",
+    "name": "Open sensors",
+    "blurb": "Low-cost, open-source instruments anyone can build",
+    "collection": "Levintal Lab"
+  },
+  {
+    "id": "news",
+    "name": "The lab in the news",
+    "blurb": "Press and the lab's own pages",
+    "collection": "Levintal Lab"
+  }
+]
