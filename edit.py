@@ -18,7 +18,7 @@ from urllib.parse import urlsplit, parse_qs
 ROOT = os.path.dirname(os.path.abspath(__file__))
 os.chdir(ROOT)
 
-import build, make_thumbs
+import build, build_library, make_thumbs
 
 PORT        = 8124
 ORIGINS     = {f"http://127.0.0.1:{PORT}", f"http://localhost:{PORT}"}
@@ -27,7 +27,7 @@ save_lock   = threading.Lock()
 
 # What Publish commits: the photos, their collections.json files, data.js and thumbnails,
 # and the Put It On Paper page (edited in place with its own Edit page button).
-PUBLISH_PATHS = ["Images", "data.js", "thumbs", "thumbs-large", "put-it-on-paper"]
+PUBLISH_PATHS = ["Images", "data.js", "thumbs", "thumbs-large", "put-it-on-paper", "library", "library-data.js"]
 POP_PAGE      = os.path.join(ROOT, "put-it-on-paper", "index.html")
 MAX_POP_PAGE  = 8 * 1024 * 1024
 
@@ -348,6 +348,7 @@ def publish():
     branch = git("rev-parse", "--abbrev-ref", "HEAD")
     if branch != "main":
         raise ValueError(f"solgutt.com publishes from main, but this folder is on '{branch}'. Switch to main first.")
+    build_library.build()   # pick up any notes added to library/ since the last publish
     git("add", "-A", "--", *PUBLISH_PATHS)
     changed = git("diff", "--cached", "--name-only", "--", *PUBLISH_PATHS).splitlines()
     if changed:
