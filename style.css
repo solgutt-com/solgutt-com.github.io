@@ -687,6 +687,170 @@ body.darkroom {
 
 .cv-foot { margin-top: 40px; font-style: italic; color: var(--muted); }
 
+.contact dd a[aria-current="page"] { color: var(--accent); border-bottom-color: currentColor; }
+.page-head .trail { margin-bottom: 14px; }
+
+/* ─── Certificates: an office wall ───
+   A warm limewashed oxblood wall with a chair rail and dark wainscot. Each certificate hangs under a
+   brass picture light, in walnut moulding with a two-tone gilt fillet, on a linen mat weighted at the
+   bottom the way framers do it, with a museum label beneath. Matches the Certificate Frame component
+   in the Figma file "solgutt.com — Certificates wall". */
+:root {
+  --walnut:  #2E1A0E;
+  --gilt:    #B98A3E;
+  --mat:     #EEE5D0;
+  --brass-1: #D9B26A;
+  --brass-2: #8A6428;
+}
+
+.about-wall { grid-template-columns: minmax(220px, 1fr) minmax(0, 2.6fr); }
+
+.wall {
+  position: relative;
+  border-radius: 2px;
+  overflow: hidden;
+  padding-bottom: 84px;                                   /* room for the chair rail and wainscot */
+  background:
+    radial-gradient(ellipse 70% 40% at 50% 0%, color-mix(in oklab, var(--saffron) 7%, transparent), transparent 70%),
+    radial-gradient(ellipse 120% 80% at 20% 30%, rgb(255 230 200 / .025), transparent 60%),
+    linear-gradient(in oklab to bottom, #3A130A, #2C120A 60%, #1F0D06);
+  box-shadow: inset 0 0 120px rgb(0 0 0 / .45);
+}
+
+/* Chair rail and wainscot along the foot of the wall */
+.wall::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 76px;
+  background:
+    linear-gradient(to bottom, #6B4527, #3A2213 2px, #1B0F07 4px, transparent 4px),
+    repeating-linear-gradient(to right, transparent 0 calc(33.333% - 1px), rgb(0 0 0 / .35) calc(33.333% - 1px) 33.333%),
+    linear-gradient(to bottom, #24120A, #140A04);
+}
+
+.wall-head {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: clamp(40px, 6vw, 64px) 24px 8px;
+  text-align: center;
+}
+.wall-head h2 {
+  font-family: var(--sans);
+  font-weight: 800;
+  font-size: var(--t-h2);
+  line-height: 1;
+}
+.wall-head p { font-style: italic; color: var(--muted); max-width: 46ch; }
+
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr));
+  gap: clamp(56px, 7vw, 80px) clamp(28px, 3.5vw, 48px);
+  padding: clamp(48px, 6vw, 72px) clamp(20px, 4vw, 48px) 16px;
+  align-items: start;
+}
+
+.cert {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding-top: 30px;                                       /* the picture light hangs here */
+}
+
+/* The warm wash a picture light throws on the wall */
+.cert::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  top: -40px;
+  width: 150%;
+  height: 78%;
+  translate: -50% 0;
+  background: radial-gradient(ellipse 50% 50% at 50% 30%, rgb(232 163 58 / .20), rgb(232 163 58 / .06) 55%, transparent 75%);
+  pointer-events: none;
+  transition: opacity .4s ease;
+  opacity: .85;
+}
+
+/* The lamp: a brass hood on a thin arm */
+.cert::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  top: 6px;
+  left: 50%;
+  width: min(112px, 42%);
+  height: 26px;
+  translate: -50% 0;
+  background:
+    linear-gradient(to bottom, var(--brass-1), var(--brass-2)) top / 100% 7px no-repeat,
+    linear-gradient(var(--gilt), var(--gilt)) 50% 7px / 2px 19px no-repeat;
+  border-radius: 4px 4px 0 0;
+  filter: drop-shadow(0 6px 10px rgb(232 163 58 / .45));
+}
+
+.cert-frame {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  padding: 11px;
+  border-radius: 2px;
+  background: linear-gradient(135deg, #4A2C17, var(--walnut) 50%, #170C05);
+  box-shadow:
+    inset 0 0 0 1px rgb(107 69 39 / .7),
+    inset 0 1px 0 1px rgb(255 220 170 / .08),
+    0 22px 34px -6px rgb(0 0 0 / .55),
+    0 3px 5px rgb(0 0 0 / .45);
+  transition: translate .35s ease, box-shadow .35s ease;
+}
+
+.cert-mat {
+  display: block;
+  padding: 11% 11% 13.5%;
+  background: var(--mat);
+  box-shadow:
+    0 0 0 1px #E2C27E,                                     /* gilt fillet, lit edge */
+    0 0 0 2px #7A5621,                                     /* gilt fillet, shadow edge */
+    inset 0 2px 6px rgb(0 0 0 / .28);
+}
+
+.cert-mat img {
+  width: 100%;
+  height: auto;
+  border: 1px solid #fff;                                  /* the white core of the bevel cut */
+  box-shadow: 0 -1px 1px rgb(90 64 30 / .35);
+  background: #FBFAF7;
+}
+
+.cert-label {
+  display: grid;
+  gap: 4px;
+  margin-top: 22px;
+  max-width: 30ch;
+  text-align: center;
+}
+.cert-title { font-family: var(--sans); font-weight: 600; font-size: 16px; line-height: 1.25; }
+.cert-meta  { font-style: italic; font-size: var(--t-small); line-height: 1.4; color: var(--muted); }
+
+.cert:hover::before, .cert:focus-within::before { opacity: 1; }
+.cert-frame:hover, .cert-frame:focus-visible {
+  translate: 0 -3px;
+  box-shadow:
+    inset 0 0 0 1px rgb(107 69 39 / .7),
+    inset 0 1px 0 1px rgb(255 220 170 / .08),
+    0 30px 44px -8px rgb(0 0 0 / .6),
+    0 4px 8px rgb(0 0 0 / .45);
+}
+.cert-frame:focus-visible { outline-offset: 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cert-frame, .cert::before { transition: none; }
+}
+
 /* ─── Map ─── */
 .map-page {
   display: grid;
@@ -748,6 +912,7 @@ body.darkroom {
 
   .film,
   .about,
+  .about-wall,
   .map-page { grid-template-columns: 1fr; }
 
   .country-list { order: 2; columns: 2; }

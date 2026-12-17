@@ -18,7 +18,10 @@ from urllib.parse import urlsplit, parse_qs
 ROOT = os.path.dirname(os.path.abspath(__file__))
 os.chdir(ROOT)
 
-import build, build_library, make_thumbs
+import build, build_library, build_certificates, make_thumbs
+from html.parser import HTMLParser
+from html import unescape
+from email.utils import formatdate
 
 PORT        = 8124
 ORIGINS     = {f"http://127.0.0.1:{PORT}", f"http://localhost:{PORT}"}
@@ -26,8 +29,9 @@ COLLECTIONS = os.path.realpath(os.path.join(ROOT, build.COLLECTIONS_ROOT))
 save_lock   = threading.Lock()
 
 # What Publish commits: the photos, their collections.json files, data.js and thumbnails,
-# and the Put It On Paper page (edited in place with its own Edit page button).
-PUBLISH_PATHS = ["Images", "data.js", "thumbs", "thumbs-large", "put-it-on-paper", "library", "library-data.js"]
+# the Put It On Paper page (edited in place with its own Edit page button), the library,
+# the certificates, and every page whose words were changed with Edit page (see page-edit.js).
+PUBLISH_PATHS = ["Images", "data.js", "thumbs", "thumbs-large", "put-it-on-paper", "library", "library-data.js", "Certificates"]
 POP_PAGE      = os.path.join(ROOT, "put-it-on-paper", "index.html")
 MAX_POP_PAGE  = 8 * 1024 * 1024
 
@@ -344,15 +348,100 @@ def save_pop_page(request):
     os.replace(tmp, POP_PAGE)
 
 
+# ── Edit page: words changed on any page of the site (page-edit.js) are written back into its file ──
+VOID_TAGS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
+
+
+def editable_pages():
+    """The site's pages that carry the Edit page button."""
+    pages = []
+    for name in sorted(os.listdir(ROOT)):
+        if name.endswith(".html") and os.path.isfile(os.path.join(ROOT, name)):
+            with open(os.path.join(ROOT, name), encoding="utf-8") as f:
+                if "page-edit.js" in f.read():
+                    pages.append(name)
+    return pages
+
+
+class ElementSpans(HTMLParser):
+    """Where each element's contents start and end in the file, in document order."""
+    def __init__(self, src):
+        super().__init__(convert_charrefs=False)
+        self.starts, at = [], 0
+        for line in src.splitlines(keepends=True):
+            self.starts.append(at)
+            at += len(line)
+        self.open, self.spans = [], []
+        self.feed(src)
+        self.close()
+        self.spans.sort(key=lambda s: s[1])
+
+    def at(self):
+        line, col = self.getpos()
+        return self.starts[line - 1] + col
+
+    def handle_starttag(self, tag, attrs):
+        if tag not in VOID_TAGS:
+            self.open.append((tag, self.at() + len(self.get_starttag_text())))
+
+    def handle_endtag(self, tag):
+        for i in range(len(self.open) - 1, -1, -1):
+            if self.open[i][0] == tag:
+                self.spans.append((tag, self.open[i][1], self.at()))
+                del self.open[i:]
+                break
+
+
+def words(fragment):
+    """An element's words as the browser reads them: no tags or comments, entities decoded, spaces collapsed."""
+    fragment = re.sub(r"<!--.*?-->|<(script|style)\b.*?</\1\s*>", "", fragment, flags=re.S | re.I)
+    return re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]*>", "", fragment))).strip()
+
+
+def save_page_text(request):
+    name = request.get("file", "")
+    if name not in editable_pages():
+        raise ValueError("That page can't be edited here.")
+    path = os.path.join(ROOT, name)
+    if request.get("lastModified") != formatdate(os.path.getmtime(path), usegmt=True):
+        raise ValueError("This page's file changed since you opened it, so nothing was saved. Reload the page and make your changes again.")
+    with open(path, encoding="utf-8") as f:
+        src = f.read()
+    spans = ElementSpans(src).spans
+    changes = []
+    for edit in request.get("edits", []):
+        tag, text, n, new = edit.get("tag"), edit.get("text"), edit.get("n"), edit.get("html")
+        if not all(isinstance(v, str) for v in (tag, text, new)) or not isinstance(n, int):
+            raise ValueError("A change arrived garbled, so nothing was saved.")
+        if re.search(r"<\s*(script|style|iframe|object|embed)\b|<[^>]*\son\w+\s*=|<[^>]*javascript:", new, re.I):
+            raise ValueError("Only words can be changed here, so nothing was saved.")
+        matches = [s for s in spans if s[0] == tag and words(src[s[1]:s[2]]) == text]
+        if n >= len(matches):
+            raise ValueError(f"Couldn't find “{text[:40]}” in {name}, so nothing was saved. Reload the page and try again.")
+        changes.append((matches[n][1], matches[n][2], new))
+    changes.sort(reverse=True)
+    for a, (start, end, new) in enumerate(changes):
+        if a and end > changes[a - 1][0]:
+            raise ValueError("Two changes overlap, so nothing was saved. Reload the page and try again.")
+        src = src[:start] + new + src[end:]
+    fd, tmp = tempfile.mkstemp(dir=ROOT, suffix=".html")
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
+        f.write(src)
+    os.replace(tmp, path)
+    return len(changes)
+
+
 def publish():
     branch = git("rev-parse", "--abbrev-ref", "HEAD")
     if branch != "main":
         raise ValueError(f"solgutt.com publishes from main, but this folder is on '{branch}'. Switch to main first.")
-    build_library.build()   # pick up any notes added to library/ since the last publish
-    git("add", "-A", "--", *PUBLISH_PATHS)
-    changed = git("diff", "--cached", "--name-only", "--", *PUBLISH_PATHS).splitlines()
+    build_library.build()        # pick up any notes added to library/ since the last publish
+    build_certificates.build()   # and any certificates added to Certificates/
+    paths = PUBLISH_PATHS + editable_pages()
+    git("add", "-A", "--", *paths)
+    changed = git("diff", "--cached", "--name-only", "--", *paths).splitlines()
     if changed:
-        git("commit", "-m", "Update collections from the editor", "--", *PUBLISH_PATHS)
+        git("commit", "-m", "Update the site from the editor", "--", *paths)
     git("fetch", "-q", "origin", "main")
     if git("rev-list", "--count", "HEAD..origin/main") != "0":
         raise ValueError("GitHub has changes this computer doesn't. Pull them first (git pull), then publish.")
@@ -398,7 +487,7 @@ class Handler(SimpleHTTPRequestHandler):
     def do_POST(self):
         # Only the editor page itself may change anything, never another website open in the browser.
         url = urlsplit(self.path)
-        if url.path not in ("/__save", "/__publish", "/__upload", "/__rebuild", "/__create", "/__pop_save") or self.headers.get("Origin") not in ORIGINS:
+        if url.path not in ("/__save", "/__publish", "/__upload", "/__rebuild", "/__create", "/__pop_save", "/__page_save") or self.headers.get("Origin") not in ORIGINS:
             return self.send_json(403, {"ok": False, "error": "Not allowed."})
         try:
             length = int(self.headers.get("Content-Length", 0))
@@ -425,6 +514,8 @@ class Handler(SimpleHTTPRequestHandler):
                 elif url.path == "/__pop_save":
                     save_pop_page(request)
                     self.send_json(200, {"ok": True})
+                elif url.path == "/__page_save":
+                    self.send_json(200, {"ok": True, "changed": save_page_text(request)})
                 else:
                     self.send_json(200, {"ok": True, **publish()})
         except (ValueError, OSError, json.JSONDecodeError, subprocess.TimeoutExpired) as e:
@@ -534,7 +625,7 @@ EDITOR = r"""<!DOCTYPE html>
 <header>
   <h1>Editor</h1>
   <p id="status">Loading…</p>
-  <a href="/index.html" target="_blank">Preview the site</a>
+  <a href="/index.html" target="_blank" title="Every page has an Edit page button for changing its words">Preview and edit the site</a>
   <a href="/put-it-on-paper/" target="_blank">Edit Put It On Paper</a>
   <button id="save" disabled>Save</button>
   <button id="publish">Publish</button>

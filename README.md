@@ -55,6 +55,24 @@ edges of every page except the gallery viewer, and each page fades into a sun-co
 homepage reel shows one gallery's cover, chosen at random from `data.js`, so it updates by itself
 when you add photos or change a cover.
 
+## Changing the words on any page
+
+Start the editor, press **Preview and edit the site**, and every page shows an **Edit page** button
+(bottom right). Click any outlined text, type, then **Save** (or Cmd+S); Enter finishes a line. Saving writes
+the change into that page's HTML file; **Publish** in the editor puts it live. The button only appears when
+the site comes from the editor on this computer, never on solgutt.com. The menu and footer repeat on every
+page, so they aren't editable this way, and text built from data (collection names, captions) is changed in
+the editor itself. Put It On Paper keeps its own, richer Edit page.
+
+## Certificates
+
+About → Coursera → Certificates (certificates.html) is a wall of framed certificates, newest first.
+To hang a new one, drop its PDF into `Certificates/` and press **Publish** in the editor (or run
+`python3 build_certificates.py`): it makes the picture in `Certificates/frames/` and hangs a new frame at
+the front of the wall, titled with the file name. Retitle it and fill in the school and date with Edit page.
+Clicking a frame opens the PDF. The frame design is the Certificate Frame component in the Figma file
+"solgutt.com — Certificates wall" (https://www.figma.com/design/ye0mDe24VeZ096DiBMwmr1).
+
 ## Put It On Paper
 
 The page at solgutt.com/put-it-on-paper/ lives in `put-it-on-paper/`. To change its words, press
