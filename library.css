@@ -245,3 +245,12 @@ body.reading-room .foot-name { font-family: var(--display); font-weight: 400; }
   .catalogue { margin-top: 56px; }
   .idx { aspect-ratio: auto; min-height: 168px; }
 }
+
+/* ─── Under construction ─── */
+.site-works { padding-bottom: 72px; }
+.window.works { width: min(100%, 600px); }
+.works .load { transform-box: view-box; transform-origin: 266px 88px; }
+@media (prefers-reduced-motion: no-preference) {
+  .works .load { animation: sway 4.5s ease-in-out infinite alternate; }
+  @keyframes sway { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
+}

@@ -24,78 +24,102 @@
 
     <main class="room">
 
-      <!-- The catalogue: every note as a typed index card, with a search and the shelves -->
-      <section id="catalogue-view">
-        <div class="window-wrap">
-          <svg class="window" viewBox="0 0 400 300" role="img" aria-label="A stained-glass window: a rising sun over lily stems">
-            <defs>
-              <clipPath id="arch"><path d="M30 300V140A170 120 0 0 1 370 140V300Z"/></clipPath>
-              <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#EDC46A"/>
-                <stop offset=".42" stop-color="#C98A3C"/>
-                <stop offset=".5" stop-color="#4E8A74"/>
-                <stop offset="1" stop-color="#244C40"/>
-              </linearGradient>
-              <radialGradient id="sun" cx="200" cy="140" r="170" gradientUnits="userSpaceOnUse">
-                <stop offset="0" stop-color="#FFF4C8"/>
-                <stop offset=".35" stop-color="#FFE7A0" stop-opacity=".7"/>
-                <stop offset="1" stop-color="#FFE7A0" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <g clip-path="url(#arch)">
-              <rect width="400" height="300" fill="url(#glass)"/>
-              <rect x="143" y="140" width="114" height="160" fill="#6FA08A" opacity=".35"/>
-              <path d="M140 140a60 60 0 0 1 120 0Z" fill="#F6DE95"/>
-              <rect class="glow" width="400" height="300" fill="url(#sun)"/>
-              <g fill="none" stroke="#1C1912" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M30 140H370M143 140V300M257 140V300"/>
-                <path d="M140 140a60 60 0 0 1 120 0"/>
-                <path d="M200 80V20M157.6 97.6 110 40M242.4 97.6 290 40M140 140 60 70M260 140 340 70M146 120 40 110M254 120 360 110"/>
-                <!-- lily stems in the whiplash line -->
-                <path d="M80 300C80 250 128 240 110 205S72 168 104 150"/>
-                <path d="M320 300C320 250 272 240 290 205S328 168 296 150"/>
-                <path d="M200 300C182 262 222 238 200 206S186 176 200 160"/>
-                <path d="M110 205C128 200 136 186 132 172M290 205C272 200 264 186 268 172"/>
-                <path d="M190 172C176 168 170 156 176 146M210 172C224 168 230 156 224 146"/>
-                <path d="M104 150c-8-6-8-16 0-22 8 6 8 16 0 22ZM296 150c-8-6-8-16 0-22 8 6 8 16 0 22ZM200 160c-9-7-9-18 0-25 9 7 9 18 0 25Z" fill="#E4A3A0"/>
-              </g>
+      <!-- Under construction: the reading room is being built. Its catalogue (library-data.js,
+           build_library.py) still builds; the page that shows it is in git history at 29ef07b. -->
+      <section class="window-wrap site-works">
+        <svg class="window works" viewBox="0 0 400 320" role="img" aria-label="A stained-glass window: a tower crane lowering a stack of books onto a half-built library, under a setting sun">
+          <defs>
+            <clipPath id="arch"><path d="M30 320V150A170 130 0 0 1 370 150V320Z"/></clipPath>
+            <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#2F5E55"/>
+              <stop offset=".3" stop-color="#6E9C84"/>
+              <stop offset=".62" stop-color="#E7B865"/>
+              <stop offset=".9" stop-color="#C98A3C"/>
+            </linearGradient>
+            <radialGradient id="sun" cx="186" cy="214" r="190" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#FFF4C8"/>
+              <stop offset=".3" stop-color="#FFE7A0" stop-opacity=".75"/>
+              <stop offset="1" stop-color="#FFE7A0" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <g clip-path="url(#arch)">
+            <rect width="400" height="320" fill="url(#glass)"/>
+            <rect class="glow" width="400" height="320" fill="url(#sun)"/>
+            <!-- the sun going down behind the works -->
+            <circle cx="186" cy="214" r="44" fill="#F6DE95"/>
+            <g stroke="#F9E7B0" stroke-width="2" stroke-linecap="round" opacity=".8">
+              <path d="M186 160V112M148 176 116 140M224 176 256 140M138 206H90M234 206H282"/>
             </g>
-            <path d="M30 300V140A170 120 0 0 1 370 140V300" fill="none" stroke="#C29A45" stroke-width="7"/>
-            <path d="M22 300V140A178 128 0 0 1 378 140V300" fill="none" stroke="#3A2216" stroke-width="5"/>
-          </svg>
-          <h1 class="room-title">Solomon's Library</h1>
-          <p class="room-lede">Notes on books, films, music, papers and other finds worth keeping.</p>
-          <svg class="whiplash" viewBox="0 0 180 24" aria-hidden="true"><path d="M4 12C40 12 52 2 70 8S82 22 90 12 102 2 110 8 128 22 176 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-        </div>
+            <!-- ground, in two panes -->
+            <path d="M30 292C110 284 150 300 220 292S330 284 370 290V320H30Z" fill="#3E6B55"/>
+            <path d="M30 306C90 300 140 314 200 306S320 298 370 306V320H30Z" fill="#244C40"/>
 
-        <div class="catalogue">
-          <div class="catalogue-head">
-            <label class="holder">
-              <span class="visually-hidden">Search the catalogue</span>
-              <input type="search" id="q" placeholder="Search by title, author or subject" autocomplete="off">
-            </label>
-            <div class="drawers" id="drawers" role="group" aria-label="Shelves"></div>
-          </div>
-          <p class="count" id="count" aria-live="polite"></p>
-          <ul class="idx-cards" id="cards"></ul>
-        </div>
+            <!-- the library going up: two storeys built, the third still girders -->
+            <rect x="232" y="250" width="112" height="44" fill="#EFE6CC"/>
+            <rect x="232" y="222" width="112" height="28" fill="#E4D3A8"/>
+            <path d="M272 294V268a16 16 0 0 1 32 0V294Z" fill="#1F3B30"/>
+            <circle cx="252" cy="236" r="7" fill="#4E8A74"/><circle cx="288" cy="236" r="7" fill="#4E8A74"/><circle cx="324" cy="236" r="7" fill="#4E8A74"/>
+            <rect x="244" y="260" width="14" height="22" rx="7" fill="#4E8A74"/><rect x="318" y="260" width="14" height="22" rx="7" fill="#4E8A74"/>
+            <rect x="228" y="218" width="120" height="5" fill="#C29A45"/>
+            <rect x="228" y="247" width="120" height="4" fill="#C29A45"/>
+
+            <!-- a pile of books waiting by the crane -->
+            <rect x="150" y="282" width="44" height="10" fill="#9A3A2E"/>
+            <rect x="154" y="273" width="38" height="9" fill="#2F5E55"/>
+            <rect x="148" y="265" width="40" height="8" fill="#C29A45"/>
+
+            <!-- counterweight and cab -->
+            <rect x="52" y="84" width="22" height="22" fill="#3A2216"/>
+            <rect x="98" y="72" width="28" height="20" fill="#9A3A2E"/>
+            <rect x="103" y="76" width="9" height="9" fill="#F6DE95"/>
+
+            <g fill="none" stroke="#1C1912" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <!-- clouds as whiplash lead lines -->
+              <path d="M44 128C80 108 112 134 150 116S196 96 214 108"/>
+              <path d="M240 128C270 112 300 136 336 120S360 112 370 116"/>
+              <!-- building lead lines and girders -->
+              <path d="M232 294V222M344 294V222M232 250H344M272 294V268a16 16 0 0 1 32 0V294"/>
+              <path d="M236 218V190M288 218V190M340 218V190M234 192H342M236 218 288 192 340 218"/>
+              <!-- scaffold -->
+              <path d="M352 294V188M364 294V188M348 268H368M348 240H368M348 212H368M352 268 364 240M352 212 364 240"/>
+              <!-- tower mast: two legs and a zigzag between them -->
+              <path d="M104 294V92M120 294V92"/>
+              <path d="M104 294 120 274 104 254 120 234 104 214 120 194 104 174 120 154 104 134 120 114 104 94"/>
+              <path d="M96 294H128"/>
+              <!-- cab, peak and jib -->
+              <path d="M98 72H126V92H98ZM103 76H112V85H103Z"/>
+              <path d="M104 72 112 40 120 72"/>
+              <path d="M126 72H334M126 84H326L334 72"/>
+              <path d="M126 84 136 72 146 84 156 72 166 84 176 72 186 84 196 72 206 84 216 72 226 84 236 72 246 84 256 72 266 84 276 72 286 84 296 72 306 84 316 72 326 84"/>
+              <path d="M98 74H52V84H98M52 84V106H74V84"/>
+              <path d="M112 40 334 72M112 40 54 74"/>
+              <!-- lilies rising at the edges, in the whiplash line -->
+              <path d="M44 320C44 280 84 268 66 236S36 204 62 186"/>
+              <path d="M66 236C80 230 86 218 82 206"/>
+            </g>
+            <path d="M62 186c-8-6-8-16 0-22 8 6 8 16 0 22Z" fill="#E4A3A0" stroke="#1C1912" stroke-width="3"/>
+
+            <!-- trolley, cable, hook and the books it carries: this part sways -->
+            <g class="load">
+              <rect x="258" y="84" width="16" height="7" fill="#C29A45" stroke="#1C1912" stroke-width="2.5"/>
+              <path d="M266 91V142" stroke="#1C1912" stroke-width="2"/>
+              <path d="M266 142c0 6 6 6 6 1" fill="none" stroke="#1C1912" stroke-width="3" stroke-linecap="round"/>
+              <path d="M266 144 244 160M266 144 288 160" stroke="#1C1912" stroke-width="2"/>
+              <rect x="240" y="160" width="52" height="11" fill="#2F5E55" stroke="#1C1912" stroke-width="2.5"/>
+              <rect x="244" y="171" width="46" height="11" fill="#9A3A2E" stroke="#1C1912" stroke-width="2.5"/>
+              <rect x="238" y="182" width="50" height="9" fill="#C29A45" stroke="#1C1912" stroke-width="2.5"/>
+            </g>
+          </g>
+
+          <path d="M30 320V150A170 130 0 0 1 370 150V320" fill="none" stroke="#C29A45" stroke-width="7"/>
+          <path d="M22 320V150A178 138 0 0 1 378 150V320" fill="none" stroke="#3A2216" stroke-width="5"/>
+        </svg>
+
+        <h1 class="room-title">Under Construction</h1>
+        <p class="room-lede">Solomon's Library is being built. The shelves go up soon.</p>
+        <svg class="whiplash" viewBox="0 0 180 24" aria-hidden="true"><path d="M4 12C40 12 52 2 70 8S82 22 90 12 102 2 110 8 128 22 176 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
       </section>
-
-      <!-- One note, open on the reading table -->
-      <article id="note-view" class="reading" hidden>
-        <a class="back" id="back" href="library.html">Back to the catalogue</a>
-        <div class="sheet">
-          <div class="idx">
-            <span class="idx-call" id="note-shelf"></span>
-            <h1 class="idx-title" id="note-title"></h1>
-            <p class="idx-by" id="note-by"></p>
-            <p class="idx-year" id="note-venue"></p>
-            <p class="tracings" id="note-tracings"></p>
-            <p class="tracings" id="note-link-wrap" hidden><a id="note-link" target="_blank" rel="noopener">Read the original</a></p>
-          </div>
-          <div class="note-body" id="note-body"></div>
-        </div>
-      </article>
 
     </main>
 
@@ -113,109 +137,7 @@
       </div>
     </footer>
 
-    <script src="library-data.js"></script>
     <script src="site.js"></script>
-    <script>
-      const params = new URLSearchParams(location.search);
-      const shelved = n => libraryShelves.some(s => s.id === n.shelf);
-      const shelfName = n => shelved(n) ? libraryShelves.find(s => s.id === n.shelf).name : 'New arrivals';
-      const label = tag => tag.replace(/-/g, ' ');
-
-      // **bold**, *italic* and [text](https://link) inside a line of a note, built as
-      // elements so nothing in a note is ever read as HTML.
-      function inline(text) {
-        const out = [];
-        const re = /\*\*(.+?)\*\*|\*(.+?)\*|\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g;
-        let last = 0, m;
-        while ((m = re.exec(text))) {
-          if (m.index > last) out.push(text.slice(last, m.index));
-          if (m[1]) out.push(h('strong', {}, m[1]));
-          else if (m[2]) out.push(h('em', {}, m[2]));
-          else out.push(h('a', { href: m[4], target: '_blank', rel: 'noopener' }, m[3]));
-          last = re.lastIndex;
-        }
-        out.push(text.slice(last));
-        return out;
-      }
-
-      const note = params.get('note') && libraryNotes.find(n => n.id === params.get('note'));
-      note ? showNote(note) : showCatalogue();
-
-      function showNote(n) {
-        document.title = `${n.title} — Solomon's Library`;
-        document.getElementById('catalogue-view').hidden = true;
-        document.getElementById('note-view').hidden = false;
-        document.getElementById('back').href = 'library.html' + (shelved(n) ? '?shelf=' + encodeURIComponent(n.shelf) : '');
-        document.getElementById('note-shelf').textContent = shelfName(n);
-        document.getElementById('note-title').textContent = n.title;
-        document.getElementById('note-by').textContent = n.authors;
-        document.getElementById('note-venue').textContent = n.venue || n.year;
-        // Subjects listed the way a catalogue card traces them: 1. First. 2. Second.
-        if (n.topics.length) document.getElementById('note-tracings').textContent =
-          'Subjects: ' + n.topics.map((t, i) => `${i + 1}. ${label(t)[0].toUpperCase() + label(t).slice(1)}.`).join(' ');
-        if (n.link) {
-          document.getElementById('note-link').href = n.link;
-          document.getElementById('note-link-wrap').hidden = false;
-        }
-        const body = document.getElementById('note-body');
-        for (const b of n.body) {
-          if (b.h) body.append(h('h2', {}, b.h));
-          else if (b.p) body.append(h('p', {}, inline(b.p)));
-          else if (b.ul) body.append(h('ul', {}, b.ul.map(item => h('li', {}, inline(item)))));
-        }
-      }
-
-      function showCatalogue() {
-        const q = document.getElementById('q');
-        const cards = document.getElementById('cards');
-        const count = document.getElementById('count');
-        const bar = document.getElementById('drawers');
-        let shelf = params.get('shelf') || '';
-
-        // A drawer for every shelf that holds something, in the order of shelves.json, then New arrivals.
-        const shelfOf = n => shelved(n) ? n.shelf : '~';
-        const used = new Set(libraryNotes.map(shelfOf));
-        const drawers = [{ id: '', name: 'All' }, ...libraryShelves.filter(s => used.has(s.id))];
-        if (used.has('~')) drawers.push({ id: '~', name: 'New arrivals' });
-        if (drawers.length < 3) bar.style.display = 'none';   // one shelf or none: nothing to choose between
-        if (!libraryNotes.length) document.querySelector('.catalogue-head').style.display = 'none';
-        const buttons = drawers.map(s => {
-          const b = h('button', { type: 'button' }, s.name);
-          b.addEventListener('click', () => { shelf = s.id; render(); });
-          bar.append(b);
-          return [s.id, b];
-        });
-
-        const haystack = n => [n.title, n.authors, n.venue, n.year, ...n.topics.map(label), shelfName(n)].join(' ').toLowerCase();
-
-        function render() {
-          buttons.forEach(([id, b]) => b.setAttribute('aria-pressed', String(id === shelf)));
-          const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
-          const hits = libraryNotes.filter(n => (!shelf || shelfOf(n) === shelf) && words.every(w => haystack(n).includes(w)));
-          cards.replaceChildren(...hits.map(n => h('li', {},
-            h('a', { class: 'idx', href: 'library.html?note=' + encodeURIComponent(n.id) },
-              h('span', { class: 'idx-call' }, shelfName(n)),
-              h('span', { class: 'idx-title' }, h('span', {}, n.title)),
-              h('span', { class: 'idx-by' }, n.authors),
-              h('span', { class: 'idx-year' }, n.year)))));
-          if (!libraryNotes.length) {
-            cards.append(h('li', { class: 'idx empty' },
-              h('span', { class: 'idx-call' }, 'New arrivals'),
-              h('span', { class: 'idx-title' }, 'No cards filed yet'),
-              h('span', { class: 'idx-by' }, 'The first notes are being catalogued and will be filed here soon.')));
-          }
-          count.textContent = !libraryNotes.length ? ''
-            : hits.length ? `${hits.length} ${hits.length === 1 ? 'card' : 'cards'} in the catalogue`
-            : 'No cards match that search.';
-          const url = new URL(location);
-          shelf ? url.searchParams.set('shelf', shelf) : url.searchParams.delete('shelf');
-          history.replaceState(null, '', url);
-        }
-
-        q.addEventListener('input', render);
-        render();
-      }
-    </script>
 
   </body>
 

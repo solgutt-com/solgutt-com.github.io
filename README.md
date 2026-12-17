@@ -64,6 +64,10 @@ see the README there.
 
 ## Solomon's Library
 
+For now library.html only shows an "Under Construction" page: an art nouveau stained-glass window of a crane
+lowering books onto a half-built library. The full reading room below is in git history (commit 29ef07b);
+bring its markup and script back into library.html to open it. The notes and build still work as described.
+
 The Library tab (solgutt.com/library.html) is Solomon's Library: an art nouveau reading room whose
 card catalogue shows the notes in `library/`. `library/notes/` holds one Markdown file per entry and
 `library/shelves.json` lists the shelves (id, name, blurb), in the order their drawers show.
