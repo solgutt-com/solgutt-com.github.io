@@ -8,6 +8,7 @@ For every PDF in Certificates/ it makes a picture of the certificate (Certificat
 trimming the thin grey edge Coursera puts round its course certificates so it sits cleanly in the mat.
 A PDF that isn't on the wall yet gets a new frame at the front, titled with its file name: change the
 title, school and date with the page editor (Edit page) or in certificates.html.
+The PDFs stay on this Mac (.gitignore keeps them off the site); only the pictures are published.
 Uses macOS's built-in `sips`, so it runs on the Mac only. The editor runs it before every Publish.
 """
 
@@ -59,13 +60,12 @@ def render(pdf, jpg):
 
 def frame_block(stem):
     """The markup for one framed certificate; build_certificates only writes it once, for new PDFs."""
-    pdf = "Certificates/" + stem + ".pdf"
     img = "Certificates/frames/" + stem + ".jpg"
     q = lambda s: html.escape(s, quote=True)
     return f"""<figure class="cert" data-pdf="{q(stem)}.pdf">
-            <a class="cert-frame" href="{q(pdf)}" target="_blank" rel="noopener">
+            <span class="cert-frame" tabindex="0">
               <span class="cert-mat"><img src="{q(img)}" alt="Certificate: {q(stem)}" loading="lazy" decoding="async"></span>
-            </a>
+            </span>
             <figcaption class="cert-label">
               <span class="cert-title">{html.escape(stem)}</span>
               <span class="cert-meta">School · Date</span>

@@ -70,7 +70,7 @@ About → Coursera → Certificates (certificates.html) is a wall of framed cert
 To hang a new one, drop its PDF into `Certificates/` and press **Publish** in the editor (or run
 `python3 build_certificates.py`): it makes the picture in `Certificates/frames/` and hangs a new frame at
 the front of the wall, titled with the file name. Retitle it and fill in the school and date with Edit page.
-Clicking a frame opens the PDF. The frame design is the Certificate Frame component in the Figma file
+Hovering over a frame enlarges it; the PDFs themselves stay on this Mac and are never published. The frame design is the Certificate Frame component in the Figma file
 "solgutt.com — Certificates wall" (https://www.figma.com/design/ye0mDe24VeZ096DiBMwmr1).
 
 ## Put It On Paper
