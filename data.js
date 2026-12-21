@@ -421,10 +421,6 @@ const collections = [
         "caption": "Os Cidadãos 01"
       },
       {
-        "src": "Images/Collections/Cidadelhe/sub/os_cidadaos/Photos/SolGutt - Os Cidadãos-49.jpg",
-        "caption": "Os Cidadãos 02"
-      },
-      {
         "src": "Images/Collections/Cidadelhe/sub/os_cidadaos/Photos/SolGutt - Os Cidadãos-50.jpg",
         "caption": "Os Cidadãos 03"
       },
@@ -433,28 +429,12 @@ const collections = [
         "caption": "Os Cidadãos 04"
       },
       {
-        "src": "Images/Collections/Cidadelhe/sub/os_cidadaos/Photos/SolGutt - Os Cidadãos-01.jpg",
-        "caption": "Os Cidadãos 04"
-      },
-      {
-        "src": "Images/Collections/Cidadelhe/sub/os_cidadaos/Photos/SolGutt - Os Cidadãos-02.jpg",
-        "caption": "Os Cidadãos 05"
-      },
-      {
-        "src": "Images/Collections/Cidadelhe/sub/os_cidadaos/Photos/SolGutt - Os Cidadãos-43.jpg",
-        "caption": "Os Cidadãos 06"
-      },
-      {
         "src": "Images/Collections/Cidadelhe/sub/os_cidadaos/Photos/SolGutt - Os Cidadãos-44.jpg",
         "caption": "Os Cidadãos 07"
       },
       {
         "src": "Images/Collections/Cidadelhe/sub/os_cidadaos/Photos/SolGutt - Os Cidadãos-47.jpg",
         "caption": "Os Cidadãos 08"
-      },
-      {
-        "src": "Images/Collections/Cidadelhe/sub/os_cidadaos/Photos/SolGutt - Os Cidadãos-46.jpg",
-        "caption": "Os Cidadãos 09"
       },
       {
         "src": "Images/Collections/Cidadelhe/sub/os_cidadaos/Photos/SolGutt - Os Cidadãos-15.jpg",
@@ -505,10 +485,6 @@ const collections = [
         "caption": "Os Cidadãos 021"
       },
       {
-        "src": "Images/Collections/Cidadelhe/sub/os_cidadaos/Photos/SolGutt - Os Cidadãos-07.jpg",
-        "caption": "Os Cidadãos 022"
-      },
-      {
         "src": "Images/Collections/Cidadelhe/sub/os_cidadaos/Photos/SolGutt - Os Cidadãos-08.jpg",
         "caption": "Os Cidadãos 023"
       },
@@ -531,10 +507,6 @@ const collections = [
       {
         "src": "Images/Collections/Cidadelhe/sub/os_cidadaos/Photos/IMGM3973.JPG",
         "caption": "Os Cidadãos 028"
-      },
-      {
-        "src": "Images/Collections/Cidadelhe/sub/os_cidadaos/Photos/IMGM3986.JPG",
-        "caption": "Os Cidadãos 029"
       },
       {
         "src": "Images/Collections/Cidadelhe/sub/os_cidadaos/Photos/IMGM3990.JPG",
@@ -3575,5 +3547,170 @@ const collections = [
     "type": "coming-soon",
     "path": "Images/Collections/Coming-Soon",
     "parent": null
+  },
+  {
+    "id": "Greece",
+    "title": "Greece",
+    "subtitle": "",
+    "description": "",
+    "cover": "",
+    "order": 5,
+    "type": "parent",
+    "path": "Images/Collections/Greece",
+    "parent": null
+  },
+  {
+    "id": "aliki",
+    "title": "Aliki",
+    "subtitle": "",
+    "description": "",
+    "cover": "",
+    "order": 1,
+    "type": "gallery",
+    "path": "Images/Collections/Greece/sub/aliki",
+    "photos": [
+      {
+        "src": "Images/Collections/Greece/sub/aliki/Photos/SolGutt - Aliki, Kerkin, more-075.jpg",
+        "caption": "Aliki, Kerkin, more 075"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/aliki/Photos/SolGutt - Aliki, Kerkin, more-062.jpg",
+        "caption": "Aliki, Kerkin, more 062"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/aliki/Photos/IMGM0693.JPG",
+        "caption": "IMGM0693"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/aliki/Photos/SolGutt - Aliki, Kerkin, more-061.jpg",
+        "caption": "Aliki, Kerkin, more 061"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/aliki/Photos/SolGutt - Aliki, Kerkin, more-080.jpg",
+        "caption": "Aliki, Kerkin, more 080"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/aliki/Photos/SolGutt - Aliki, Kerkin, more-097.jpg",
+        "caption": "Aliki, Kerkin, more 097"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/aliki/Photos/SolGutt - Aliki, Kerkin, more-067.jpg",
+        "caption": "Aliki, Kerkin, more 067"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/aliki/Photos/SolGutt - Aliki, Kerkin, more-071.jpg",
+        "caption": "Aliki, Kerkin, more 071"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/aliki/Photos/SolGutt - Aliki, Kerkin, more-070.jpg",
+        "caption": "Aliki, Kerkin, more 070"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/aliki/Photos/SolGutt - Aliki, Kerkin, more-066.jpg",
+        "caption": "Aliki, Kerkin, more 066"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/aliki/Photos/SolGutt - Aliki, Kerkin, more-058.jpg",
+        "caption": "Aliki, Kerkin, more 058"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/aliki/Photos/SolGutt - Aliki, Kerkin, more-081.jpg",
+        "caption": "Aliki, Kerkin, more 081"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/aliki/Photos/SolGutt - Aliki, Kerkin, more-077.jpg",
+        "caption": "Aliki, Kerkin, more 077"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/aliki/Photos/SolGutt - Aliki, Kerkin, more-079.jpg",
+        "caption": "Aliki, Kerkin, more 079"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/aliki/Photos/SolGutt - Aliki, Kerkin, more-083.jpg",
+        "caption": "Aliki, Kerkin, more 083"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/aliki/Photos/SolGutt - Aliki, Kerkin, more-076.jpg",
+        "caption": "Aliki, Kerkin, more 076"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/aliki/Photos/SolGutt - Aliki, Kerkin, more-084.jpg",
+        "caption": "Aliki, Kerkin, more 084"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/aliki/Photos/SolGutt - Aliki, Kerkin, more-072.jpg",
+        "caption": "Aliki, Kerkin, more 072"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/aliki/Photos/SolGutt - Aliki, Kerkin, more-090.jpg",
+        "caption": "Aliki, Kerkin, more 090"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/aliki/Photos/SolGutt - Aliki, Kerkin, more-059.jpg",
+        "caption": "Aliki, Kerkin, more 059"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/aliki/Photos/IMGM0695.JPG",
+        "caption": "IMGM0695"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/aliki/Photos/IMGM0703.JPG",
+        "caption": "IMGM0703"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/aliki/Photos/IMGM0722.JPG",
+        "caption": "IMGM0722"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/aliki/Photos/IMGM0723.JPG",
+        "caption": "IMGM0723"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/aliki/Photos/IMGM0724.JPG",
+        "caption": "IMGM0724"
+      }
+    ],
+    "parent": "Greece"
+  },
+  {
+    "id": "textures",
+    "title": "Textures",
+    "subtitle": "",
+    "description": "",
+    "cover": "",
+    "order": 2,
+    "type": "gallery",
+    "path": "Images/Collections/Greece/sub/textures",
+    "photos": [
+      {
+        "src": "Images/Collections/Greece/sub/textures/Photos/IMGM0709.jpg",
+        "caption": "IMGM0709"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/textures/Photos/IMGM0748.jpeg",
+        "caption": "IMGM0748"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/textures/Photos/IMGM0774.jpg",
+        "caption": "IMGM0774"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/textures/Photos/SolGutt - Aliki, Kerkin, more-095.jpg",
+        "caption": "Aliki, Kerkin, more 095"
+      }
+    ],
+    "parent": "Greece"
+  },
+  {
+    "id": "kerkini",
+    "title": "Kerkini",
+    "subtitle": "",
+    "description": "",
+    "cover": "",
+    "order": 3,
+    "type": "gallery",
+    "path": "Images/Collections/Greece/sub/kerkini",
+    "photos": [],
+    "parent": "Greece"
   }
 ];
