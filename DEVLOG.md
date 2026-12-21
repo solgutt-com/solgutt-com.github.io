@@ -2,6 +2,14 @@
 
 ---
 
+## 2026-12-21
+
+### Removing photos in the editor
+- Every photo has an **×**: it marks the photo, with Undo, and Save moves the file to `Removed photos/` (not published) and clears its caption, cover and Fotos page choices
+- Saving also deletes thumbnails whose photo is gone, which used to stay on the site
+
+---
+
 ## 2026-11-07
 
 ### Fixes from the code audit

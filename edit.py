@@ -5,7 +5,7 @@ Usage:
   python3 ~/Desktop/solgutt.github.io/edit.py      (opens the editor in your browser)
 
 Drag collections and galleries into the order they appear on the site, drag photos
-within a gallery, add new photos, galleries and collections, edit captions, rotate photos and pick each gallery's cover. Saving writes the
+within a gallery, add or remove photos, add galleries and collections, edit captions, rotate photos and pick each gallery's cover. Saving writes the
 right collections.json files, rebuilds data.js and makes any missing thumbnails.
 It runs only on this computer. Publish sends the saved changes to solgutt.com
 (it commits them and runs `git push`). Ctrl+C stops it.
@@ -41,6 +41,9 @@ PHOTO_TYPES   = {".jpg", ".jpeg", ".png", ".webp"}
 CONVERT_TYPES = {".heic", ".heif"}
 MAX_UPLOAD    = 80 * 1024 * 1024
 MAX_EDGE      = 2400
+
+# Removed photos are moved here rather than deleted. The folder stays on this computer (.gitignore).
+REMOVED_ROOT  = os.path.join(ROOT, "Removed photos")
 
 
 def tree():
@@ -214,6 +217,39 @@ def add_photo(path, name, body):
     return final
 
 
+def free_name(folder, name):
+    """name, or name (2), (3)… if the folder already has a file called that."""
+    taken = {f.lower() for f in os.listdir(folder)}
+    stem, ext = os.path.splitext(name)
+    final, n = name, 2
+    while final.lower() in taken:
+        final, n = f"{stem} ({n}){ext}", n + 1
+    return final
+
+
+def set_aside(srcs):
+    """Move photos out of the site into Removed photos/, keeping their gallery's folders so they're
+    easy to put back. Also takes them out of any Fotos page choice that showed them."""
+    for src in srcs:
+        folder = os.path.join(REMOVED_ROOT, os.path.relpath(os.path.dirname(src), build.COLLECTIONS_ROOT))
+        os.makedirs(folder, exist_ok=True)
+        shutil.move(os.path.join(ROOT, src), os.path.join(folder, free_name(folder, os.path.basename(src))))
+
+    gone = set(srcs)
+    def forget(node):
+        preview = node.get("preview", [])
+        kept = [src for src in preview if src not in gone]
+        if len(kept) != len(preview):
+            prefix = node["path"] + "/"
+            if kept:
+                write_meta(folder_for(node["path"]), {"preview": [src[len(prefix):] for src in kept]})
+            else:
+                write_meta(folder_for(node["path"]), {}, remove=("preview",))
+        for child in node.get("children", []):
+            forget(child)
+    forget(tree())
+
+
 def rebuild():
     build.build_data_js()
     return make_thumbs.run()
@@ -278,7 +314,8 @@ def save(request):
 
     if "photos" in request:
         files = [os.path.basename(p["src"]) for p in node.get("photos", [])]
-        if sorted(request["photos"]) != sorted(files):
+        removing = request.get("remove", [])
+        if sorted(request["photos"] + removing) != sorted(files):
             raise ValueError("Photos were added or removed since the editor loaded. Reload it and try again.")
         folder   = folder_for(node["path"])
         sources  = {os.path.basename(p["src"]): p["src"] for p in node.get("photos", [])}
@@ -286,17 +323,25 @@ def save(request):
         if any(name not in sources or turn not in (90, 180, 270) for name, turn in rotate.items()):
             raise ValueError("A rotation didn't match a photo in this gallery. Reload the editor.")
         for name, turn in rotate.items():
+            if name in removing:
+                continue
             rotate_photo(os.path.join(ROOT, sources[name]), turn)
         captions = dict(read_meta(folder).get("captions", {}))
         for name, caption in request.get("captions", {}).items():
             if name in files:
                 captions[name] = caption.strip()
+        had_captions = bool(captions)
+        for name in removing:
+            captions.pop(name, None)
         changes = {"photo_order": request["photos"]}
-        if captions:
+        if had_captions:
             changes["captions"] = captions
         cover = request.get("cover")
+        if cover in removing:
+            cover = ""
         if cover is not None and (cover == "" or cover in files):
             changes["cover"] = cover
+        set_aside([sources[name] for name in removing])
         write_meta(folder, changes)
 
     if "preview" in request:
@@ -585,6 +630,18 @@ EDITOR = r"""<!DOCTYPE html>
                 font-family: var(--serif); font-style: italic; font-size: 14px; color: var(--ink); cursor: text; }
   .card input.changed { background: #EEE3BC; }
   .card.is-cover { border-color: var(--olive); }
+  .card .photo { position: relative; overflow: hidden; }
+  .card .remove { position: absolute; right: 4px; bottom: 4px; z-index: 1; width: 26px; height: 24px; border-radius: 3px;
+                  background: rgba(227, 209, 155, 0.92); font-size: 17px; line-height: 1; }
+  .card .remove:hover { background: #8A2E1C; color: var(--straw); }
+  .card .undo { display: none; position: absolute; inset: 0; z-index: 2; width: 100%; font-family: var(--sans); font-weight: 500;
+                font-size: 14px; line-height: 1.4; color: var(--ink); background: rgba(227, 209, 155, 0.72); }
+  .card .undo b { display: block; font-weight: 800; text-decoration: underline; }
+  .card.removed .undo { display: block; }
+  .card.removed { border: 2px dashed #8A2E1C; }
+  .card.removed .num, .card.removed .tools, .card.removed .remove { display: none; }
+  .card.removed img { filter: grayscale(1); }
+  .card.removed input { opacity: 0.4; pointer-events: none; }
 
   section + section { margin-top: 40px; }
   h3 { font-family: var(--sans); font-weight: 800; font-size: 22px; margin-bottom: 4px; }
@@ -959,10 +1016,26 @@ EDITOR = r"""<!DOCTYPE html>
       const toEnd = h('button', { type: 'button', title: 'Move to the end' }, '⇥');
       const left = h('button', { type: 'button', title: 'Rotate left' }, '↺');
       const right = h('button', { type: 'button', title: 'Rotate right' }, '↻');
+      const remove = h('button', { type: 'button', class: 'remove', title: 'Remove from this gallery', 'aria-label': 'Remove ' + name }, '×');
+      const undo = h('button', { type: 'button', class: 'undo', 'aria-label': 'Keep ' + name }, 'Removed when you save', h('b', {}, 'Undo'));
       const caption = h('input', { type: 'text', value: p.caption, placeholder: 'Caption', 'aria-label': 'Caption for ' + name });
       const img = thumb(p.src);
       const card = h('div', { class: 'card' + (node.cover === name ? ' is-cover' : '') + (justAdded.has(p.src) ? ' is-new' : ''), draggable: 'true', 'data-file': name, 'data-caption': p.caption, 'data-turn': '0' },
-        h('span', { class: 'num' }), h('div', { class: 'tools' }, left, right, toStart, toEnd, star), img, caption);
+        h('span', { class: 'num' }), h('div', { class: 'tools' }, left, right, toStart, toEnd, star),
+        h('div', { class: 'photo' }, img, remove, undo), caption);
+
+      // Only marks the photo; it leaves the gallery when you save.
+      const mark = on => {
+        card.classList.toggle('removed', on);
+        caption.disabled = on;
+        renumber(grid);
+        setDirty(true);
+        const n = grid.querySelectorAll('.card.removed').length;
+        if (n) setStatus(n + (n === 1 ? ' photo' : ' photos') + ' will be removed when you save');
+        (on ? undo : remove).focus({ preventScroll: true });
+      };
+      remove.addEventListener('click', () => mark(true));
+      undo.addEventListener('click', () => mark(false));
 
       // Shows the turn straight away; the photo itself is rotated when you save.
       const turn = by => {
@@ -990,13 +1063,13 @@ EDITOR = r"""<!DOCTYPE html>
     });
     panel.replaceChildren(
       head,
-      h('p', { class: 'hint' }, 'Drag to reorder, or use ⇤ ⇥ to send a photo to the start or end. ↺ ↻ rotate a photo; the file itself is turned when you save. ★ makes it this gallery\'s cover: it stands for the gallery on its collection page, and on the Fotos page when the gallery is one of its collection\'s first four. To add photos, use the button or drag them here from Finder.'),
+      h('p', { class: 'hint' }, 'Drag to reorder, or use ⇤ ⇥ to send a photo to the start or end. ↺ ↻ rotate a photo; the file itself is turned when you save. × removes a photo when you save (it moves to the Removed photos folder, so you can get it back). ★ makes it this gallery\'s cover: it stands for the gallery on its collection page, and on the Fotos page when the gallery is one of its collection\'s first four. To add photos, use the button or drag them here from Finder.'),
       grid);
     makeSortable(grid);
   }
 
   function renumber(grid) {
-    grid.querySelectorAll('.card .num').forEach((n, i) => { n.textContent = i + 1; });
+    grid.querySelectorAll('.card:not(.removed) .num').forEach((n, i) => { n.textContent = i + 1; });
   }
 
   function makeSortable(grid) {
@@ -1027,7 +1100,9 @@ EDITOR = r"""<!DOCTYPE html>
       body.children = [...grid.children].map(c => c.dataset.path);
       if (panel.picker) body.preview = panel.picker.section.readChoice();
     } else {
-      const cards = [...grid.children];
+      const everyCard = [...grid.children];
+      const cards = everyCard.filter(c => !c.classList.contains('removed'));
+      body.remove = everyCard.filter(c => c.classList.contains('removed')).map(c => c.dataset.file);
       body.photos = cards.map(c => c.dataset.file);
       body.captions = {};
       cards.forEach(c => { const v = c.querySelector('input').value; if (v !== c.dataset.caption) body.captions[c.dataset.file] = v; });
@@ -1045,7 +1120,8 @@ EDITOR = r"""<!DOCTYPE html>
       (current.photos || []).forEach(p => { if (body.rotate && body.rotate[fileOf(p.src)]) rotatedAt[p.src] = Date.now(); });
       data = out.tree;
       open(current.path, true);
-      setStatus('Saved. The site is rebuilt' + (out.thumbsMade ? ' and ' + out.thumbsMade + ' new thumbnails were made' : '') + '. Preview it, then Publish.');
+      const gone = (body.remove || []).length;
+      setStatus('Saved. ' + (gone ? gone + (gone === 1 ? ' photo' : ' photos') + ' moved to the Removed photos folder. ' : '') + 'The site is rebuilt' + (out.thumbsMade ? ' and ' + out.thumbsMade + ' new thumbnails were made' : '') + '. Preview it, then Publish.');
     } catch (err) {
       setStatus('Not saved: ' + err.message, true);
       saveBtn.disabled = false;

@@ -27,6 +27,13 @@ outlined: drag them into place, Save, then Publish. The filename is the starting
 Without the editor: drop the photos into the gallery's `Photos/` folder, then run
 `python3 build.py` and `python3 make_thumbs.py`.
 
+## Removing photos
+
+Press **×** at the bottom right of a photo in the editor. It fades and stays put until you **Save**, so
+**Undo** brings it back. Saving moves the file to `Removed photos/` in the site folder (kept on that
+computer, never published) and takes it out of the gallery, its captions, the cover and any Fotos page
+choice; **Publish** then takes it off solgutt.com. To put one back, add it again with **Add photos**.
+
 ## New galleries and collections
 
 In the editor, open a collection and press **New gallery**, or press **New collection**

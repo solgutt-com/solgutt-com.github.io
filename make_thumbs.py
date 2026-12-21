@@ -8,7 +8,7 @@ Reads every photo listed in data.js and writes a small JPEG to
 thumbs/<same path>.jpg with its short edge at SHORT_EDGE pixels. The photos that
 appear large — the four squares per collection on the Fotos page and the cover on
 each collection card — also get a sharper copy in thumbs-large/, chosen the same
-way site.js chooses them; sharp copies no longer in use are removed.
+way site.js chooses them. Copies whose photo is gone or no longer shown large are removed.
 Images that are already newer than their source are skipped, so re-running
 after adding photos only does the new ones. Uses macOS `sips`, no installs needed.
 """
@@ -116,7 +116,7 @@ def make(src, root=OUT_ROOT, edge=SHORT_EDGE, quality=QUALITY):
 
 
 def prune(root, keep):
-    """Remove sharp copies whose photo is no longer shown large, and any folders left empty.
+    """Remove every copy under root that isn't in keep, and any folders left empty.
     Names are compared in one Unicode form, since macOS may report accented letters (ã) differently."""
     nfc = lambda p: unicodedata.normalize("NFC", p)
     keep = {nfc(p) for p in keep}
@@ -140,9 +140,10 @@ def run():
         results = list(pool.map(make, srcs))
         large_results = list(pool.map(lambda s: make(s, LARGE_ROOT, LARGE_EDGE, LARGE_QUALITY), large))
     removed = prune(LARGE_ROOT, {thumb_path(s, LARGE_ROOT) for s in large}) if os.path.isdir(LARGE_ROOT) else 0
+    stale = prune(OUT_ROOT, {thumb_path(s) for s in photo_paths()}) if os.path.isdir(OUT_ROOT) else 0
     total = sum(os.path.getsize(thumb_path(s)) for s in srcs if os.path.exists(thumb_path(s)))
     large_total = sum(os.path.getsize(thumb_path(s, LARGE_ROOT)) for s in large if os.path.exists(thumb_path(s, LARGE_ROOT)))
-    print(f"{results.count('made')} made, {results.count('skip')} up to date, "
+    print(f"{results.count('made')} made, {results.count('skip')} up to date, {stale} removed, "
           f"{total / 1e6:.1f} MB of thumbnails in {OUT_ROOT}/")
     print(f"{large_results.count('made')} made, {large_results.count('skip')} up to date, {removed} removed, "
           f"{large_total / 1e6:.1f} MB of sharp previews in {LARGE_ROOT}/")
