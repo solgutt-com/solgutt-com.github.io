@@ -3538,23 +3538,12 @@ const collections = [
     "parent": "The-Bush"
   },
   {
-    "id": "Coming-Soon",
-    "title": "Coming Soon",
-    "subtitle": "...",
-    "description": "Next adventure in progress.",
-    "cover": "",
-    "order": 4,
-    "type": "coming-soon",
-    "path": "Images/Collections/Coming-Soon",
-    "parent": null
-  },
-  {
     "id": "Greece",
     "title": "Greece",
     "subtitle": "",
     "description": "",
     "cover": "",
-    "order": 5,
+    "order": 4,
     "type": "parent",
     "path": "Images/Collections/Greece",
     "parent": null
@@ -3712,5 +3701,16 @@ const collections = [
     "path": "Images/Collections/Greece/sub/kerkini",
     "photos": [],
     "parent": "Greece"
+  },
+  {
+    "id": "Coming-Soon",
+    "title": "Coming Soon",
+    "subtitle": "...",
+    "description": "Next adventure in progress.",
+    "cover": "",
+    "order": 5,
+    "type": "coming-soon",
+    "path": "Images/Collections/Coming-Soon",
+    "parent": null
   }
 ];
