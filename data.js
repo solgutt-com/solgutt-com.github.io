@@ -919,10 +919,6 @@ const collections = [
         "caption": "Cidadelhe Wolf Spider 01"
       },
       {
-        "src": "Images/Collections/Cidadelhe/sub/a_natureza/Photos/SolGutt - Cidadelhe Natureza-85.jpg",
-        "caption": "Cidadelhe Wolf Spider 02"
-      },
-      {
         "src": "Images/Collections/Cidadelhe/sub/a_natureza/Photos/SolGutt - Cidadelhe Natureza-86.jpg",
         "caption": "Cidadelhe Wolf Spider 03"
       },
@@ -975,10 +971,6 @@ const collections = [
         "caption": "Cidadelhe A Vida Nas Rochas 04"
       },
       {
-        "src": "Images/Collections/Cidadelhe/sub/a_natureza/Photos/SolGutt - Cidadelhe Natureza-55.jpg",
-        "caption": "Cidadelhe A Vida Nas Rochas 05"
-      },
-      {
         "src": "Images/Collections/Cidadelhe/sub/a_natureza/Photos/SolGutt - Cidadelhe Natureza-54.jpg",
         "caption": "Cidadelhe A Vida Nas Rochas 06"
       },
@@ -993,10 +985,6 @@ const collections = [
       {
         "src": "Images/Collections/Cidadelhe/sub/a_natureza/Photos/SolGutt - Cidadelhe Natureza-61.jpg",
         "caption": "Cidadelhe Aves 01"
-      },
-      {
-        "src": "Images/Collections/Cidadelhe/sub/a_natureza/Photos/SolGutt - Cidadelhe Natureza-87.jpg",
-        "caption": "Cidadelhe Aves 02"
       },
       {
         "src": "Images/Collections/Cidadelhe/sub/a_natureza/Photos/SolGutt - Cidadelhe Natureza-68.jpg",
@@ -1395,10 +1383,6 @@ const collections = [
         "caption": "Broca Viva! 03"
       },
       {
-        "src": "Images/Collections/Cidadelhe/sub/broca_viva/Photos/SolGutt - Broca Vida!-02.JPG",
-        "caption": "Broca Viva! 04"
-      },
-      {
         "src": "Images/Collections/Cidadelhe/sub/broca_viva/Photos/SolGutt - Broca Vida!-06.JPG",
         "caption": "Broca Viva! 05"
       },
@@ -1413,10 +1397,6 @@ const collections = [
       {
         "src": "Images/Collections/Cidadelhe/sub/broca_viva/Photos/SolGutt - Broca Vida!-17.JPG",
         "caption": "Broca Viva! 08"
-      },
-      {
-        "src": "Images/Collections/Cidadelhe/sub/broca_viva/Photos/SolGutt - Broca Vida!-18.JPG",
-        "caption": "Broca Viva! 09"
       },
       {
         "src": "Images/Collections/Cidadelhe/sub/broca_viva/Photos/SolGutt - Broca Vida!-11.JPG",
@@ -1455,10 +1435,6 @@ const collections = [
         "caption": "Broca Viva! 018"
       },
       {
-        "src": "Images/Collections/Cidadelhe/sub/broca_viva/Photos/SolGutt - Broca Vida!-88.JPG",
-        "caption": "Broca Viva! 019"
-      },
-      {
         "src": "Images/Collections/Cidadelhe/sub/broca_viva/Photos/SolGutt - Broca Vida!-83.JPG",
         "caption": "Broca Viva! 020"
       },
@@ -1467,32 +1443,8 @@ const collections = [
         "caption": "Broca Viva! 021"
       },
       {
-        "src": "Images/Collections/Cidadelhe/sub/broca_viva/Photos/SolGutt - Broca Vida!-84.JPG",
-        "caption": "Broca Viva! 22"
-      },
-      {
-        "src": "Images/Collections/Cidadelhe/sub/broca_viva/Photos/SolGutt - Broca Vida!-21.JPG",
-        "caption": "Broca Viva! 023"
-      },
-      {
-        "src": "Images/Collections/Cidadelhe/sub/broca_viva/Photos/SolGutt - Broca Vida!-19.JPG",
-        "caption": "Broca Viva! 024"
-      },
-      {
         "src": "Images/Collections/Cidadelhe/sub/broca_viva/Photos/SolGutt - Broca Vida!-24.JPG",
         "caption": "Broca Viva! 025"
-      },
-      {
-        "src": "Images/Collections/Cidadelhe/sub/broca_viva/Photos/SolGutt - Broca Vida!-26.JPG",
-        "caption": "Broca Viva! 026"
-      },
-      {
-        "src": "Images/Collections/Cidadelhe/sub/broca_viva/Photos/SolGutt - Broca Vida!-25.JPG",
-        "caption": "Broca Viva! 027"
-      },
-      {
-        "src": "Images/Collections/Cidadelhe/sub/broca_viva/Photos/SolGutt - Broca Vida!-33.JPG",
-        "caption": "Broca Viva! 027"
       },
       {
         "src": "Images/Collections/Cidadelhe/sub/broca_viva/Photos/SolGutt - Broca Vida!-70.JPG",
@@ -3546,6 +3498,9 @@ const collections = [
     "order": 4,
     "type": "parent",
     "path": "Images/Collections/Greece",
+    "preview": [
+      "Images/Collections/Greece/sub/aliki/Photos/SolGutt - Aliki, Kerkin, more-075.jpg"
+    ],
     "parent": null
   },
   {
