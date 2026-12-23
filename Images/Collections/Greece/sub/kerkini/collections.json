@@ -3,6 +3,21 @@
   "subtitle": "",
   "description": "",
   "cover": "",
-  "order": 3,
-  "type": "gallery"
+  "order": 2,
+  "type": "gallery",
+  "photo_order": [
+    "SolGutt - Aliki, Kerkin, more-013.jpg",
+    "SolGutt - Aliki, Kerkin, more-018.jpg",
+    "SolGutt - Aliki, Kerkin, more-006.jpg",
+    "SolGutt - Aliki, Kerkin, more-014.jpg",
+    "SolGutt - Aliki, Kerkin, more-016.jpg",
+    "SolGutt - Aliki, Kerkin, more-010.jpg",
+    "SolGutt - Creatures-8.jpg",
+    "SolGutt - Creatures-4.jpg",
+    "SolGutt - Aliki, Kerkin, more-012.jpg",
+    "SolGutt - Aliki, Kerkin, more-004.jpg",
+    "SolGutt - Aliki, Kerkin, more-008.jpg",
+    "SolGutt - Aliki, Kerkin, more-021.jpg",
+    "SolGutt - Creatures-7.jpg"
+  ]
 }
