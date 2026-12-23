@@ -4,5 +4,28 @@
   "description": "",
   "cover": "",
   "order": 3,
-  "type": "gallery"
+  "type": "gallery",
+  "photo_order": [
+    "SolGutt_IMGM0090.jpg",
+    "SolGutt_IMGM0299.jpg",
+    "SolGutt_IMGM0453.jpg",
+    "SolGutt_IMGM0437.jpg",
+    "SolGutt_IMGM0456.jpg",
+    "SolGutt_IMGM0122.jpg",
+    "SolGutt_IMGM9965.jpg",
+    "IMGM0709.jpg",
+    "IMGM0774.jpg",
+    "SolGutt - Aliki, Kerkin, more-095.jpg",
+    "SolGutt_IMGM9968.jpg",
+    "SolGutt_IMGM0062.jpg",
+    "SolGutt_IMGM0291.jpg",
+    "SolGutt_IMGM0457.jpg",
+    "SolGutt_IMGM0473.jpg",
+    "SolGutt_IMGM9933.jpg",
+    "SolGutt_IMGM9936.jpg",
+    "SolGutt_IMGM9949.jpg",
+    "SolGutt_IMGM9982.jpg",
+    "SolGutt_IMGM0382.jpg",
+    "IMGM0748.jpeg"
+  ]
 }

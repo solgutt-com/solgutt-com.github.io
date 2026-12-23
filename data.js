@@ -3692,12 +3692,36 @@ const collections = [
     "path": "Images/Collections/Greece/sub/textures",
     "photos": [
       {
-        "src": "Images/Collections/Greece/sub/textures/Photos/IMGM0709.jpg",
-        "caption": "IMGM0709"
+        "src": "Images/Collections/Greece/sub/textures/Photos/SolGutt_IMGM0090.jpg",
+        "caption": "SolGutt IMGM0090"
       },
       {
-        "src": "Images/Collections/Greece/sub/textures/Photos/IMGM0748.jpeg",
-        "caption": "IMGM0748"
+        "src": "Images/Collections/Greece/sub/textures/Photos/SolGutt_IMGM0299.jpg",
+        "caption": "SolGutt IMGM0299"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/textures/Photos/SolGutt_IMGM0453.jpg",
+        "caption": "SolGutt IMGM0453"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/textures/Photos/SolGutt_IMGM0437.jpg",
+        "caption": "SolGutt IMGM0437"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/textures/Photos/SolGutt_IMGM0456.jpg",
+        "caption": "SolGutt IMGM0456"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/textures/Photos/SolGutt_IMGM0122.jpg",
+        "caption": "SolGutt IMGM0122"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/textures/Photos/SolGutt_IMGM9965.jpg",
+        "caption": "SolGutt IMGM9965"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/textures/Photos/IMGM0709.jpg",
+        "caption": "IMGM0709"
       },
       {
         "src": "Images/Collections/Greece/sub/textures/Photos/IMGM0774.jpg",
@@ -3708,40 +3732,16 @@ const collections = [
         "caption": "Aliki, Kerkin, more 095"
       },
       {
+        "src": "Images/Collections/Greece/sub/textures/Photos/SolGutt_IMGM9968.jpg",
+        "caption": "SolGutt IMGM9968"
+      },
+      {
         "src": "Images/Collections/Greece/sub/textures/Photos/SolGutt_IMGM0062.jpg",
         "caption": "SolGutt IMGM0062"
       },
       {
-        "src": "Images/Collections/Greece/sub/textures/Photos/SolGutt_IMGM0090.jpg",
-        "caption": "SolGutt IMGM0090"
-      },
-      {
-        "src": "Images/Collections/Greece/sub/textures/Photos/SolGutt_IMGM0122.jpg",
-        "caption": "SolGutt IMGM0122"
-      },
-      {
         "src": "Images/Collections/Greece/sub/textures/Photos/SolGutt_IMGM0291.jpg",
         "caption": "SolGutt IMGM0291"
-      },
-      {
-        "src": "Images/Collections/Greece/sub/textures/Photos/SolGutt_IMGM0299.jpg",
-        "caption": "SolGutt IMGM0299"
-      },
-      {
-        "src": "Images/Collections/Greece/sub/textures/Photos/SolGutt_IMGM0382.jpg",
-        "caption": "SolGutt IMGM0382"
-      },
-      {
-        "src": "Images/Collections/Greece/sub/textures/Photos/SolGutt_IMGM0437.jpg",
-        "caption": "SolGutt IMGM0437"
-      },
-      {
-        "src": "Images/Collections/Greece/sub/textures/Photos/SolGutt_IMGM0453.jpg",
-        "caption": "SolGutt IMGM0453"
-      },
-      {
-        "src": "Images/Collections/Greece/sub/textures/Photos/SolGutt_IMGM0456.jpg",
-        "caption": "SolGutt IMGM0456"
       },
       {
         "src": "Images/Collections/Greece/sub/textures/Photos/SolGutt_IMGM0457.jpg",
@@ -3764,16 +3764,149 @@ const collections = [
         "caption": "SolGutt IMGM9949"
       },
       {
-        "src": "Images/Collections/Greece/sub/textures/Photos/SolGutt_IMGM9965.jpg",
-        "caption": "SolGutt IMGM9965"
-      },
-      {
-        "src": "Images/Collections/Greece/sub/textures/Photos/SolGutt_IMGM9968.jpg",
-        "caption": "SolGutt IMGM9968"
-      },
-      {
         "src": "Images/Collections/Greece/sub/textures/Photos/SolGutt_IMGM9982.jpg",
         "caption": "SolGutt IMGM9982"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/textures/Photos/SolGutt_IMGM0382.jpg",
+        "caption": "SolGutt IMGM0382"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/textures/Photos/IMGM0748.jpeg",
+        "caption": "IMGM0748"
+      }
+    ],
+    "parent": "Greece"
+  },
+  {
+    "id": "meteora",
+    "title": "Meteora",
+    "subtitle": "",
+    "description": "",
+    "cover": "",
+    "order": 4,
+    "type": "gallery",
+    "path": "Images/Collections/Greece/sub/meteora",
+    "photos": [
+      {
+        "src": "Images/Collections/Greece/sub/meteora/Photos/SolGutt - Meteora-3.jpg",
+        "caption": "Meteora 3"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/meteora/Photos/SolGutt_IMGM0033.jpg",
+        "caption": "SolGutt IMGM0033"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/meteora/Photos/SolGutt_IMGM0034.jpg",
+        "caption": "SolGutt IMGM0034"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/meteora/Photos/SolGutt_IMGM0035.jpg",
+        "caption": "SolGutt IMGM0035"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/meteora/Photos/SolGutt_IMGM0036.jpg",
+        "caption": "SolGutt IMGM0036"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/meteora/Photos/SolGutt_IMGM0039.jpg",
+        "caption": "SolGutt IMGM0039"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/meteora/Photos/SolGutt_IMGM0040.jpg",
+        "caption": "SolGutt IMGM0040"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/meteora/Photos/SolGutt_IMGM0041.jpg",
+        "caption": "SolGutt IMGM0041"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/meteora/Photos/SolGutt_IMGM0042.jpg",
+        "caption": "SolGutt IMGM0042"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/meteora/Photos/SolGutt_IMGM0047.jpg",
+        "caption": "SolGutt IMGM0047"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/meteora/Photos/SolGutt_IMGM0055.jpg",
+        "caption": "SolGutt IMGM0055"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/meteora/Photos/SolGutt_IMGM0074.jpg",
+        "caption": "SolGutt IMGM0074"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/meteora/Photos/SolGutt_IMGM0076.jpg",
+        "caption": "SolGutt IMGM0076"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/meteora/Photos/SolGutt_IMGM0077.jpg",
+        "caption": "SolGutt IMGM0077"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/meteora/Photos/SolGutt_IMGM0080.jpg",
+        "caption": "SolGutt IMGM0080"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/meteora/Photos/SolGutt_IMGM0082.jpg",
+        "caption": "SolGutt IMGM0082"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/meteora/Photos/SolGutt_IMGM0085.jpg",
+        "caption": "SolGutt IMGM0085"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/meteora/Photos/SolGutt_IMGM0086.jpg",
+        "caption": "SolGutt IMGM0086"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/meteora/Photos/SolGutt_IMGM0091.jpg",
+        "caption": "SolGutt IMGM0091"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/meteora/Photos/SolGutt_IMGM0102.jpg",
+        "caption": "SolGutt IMGM0102"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/meteora/Photos/SolGutt_IMGM0124.jpg",
+        "caption": "SolGutt IMGM0124"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/meteora/Photos/SolGutt_IMGM0129.jpg",
+        "caption": "SolGutt IMGM0129"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/meteora/Photos/SolGutt_IMGM0130.jpg",
+        "caption": "SolGutt IMGM0130"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/meteora/Photos/SolGutt_IMGM0131.jpg",
+        "caption": "SolGutt IMGM0131"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/meteora/Photos/SolGutt_IMGM0132.jpg",
+        "caption": "SolGutt IMGM0132"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/meteora/Photos/SolGutt_IMGM0134.jpg",
+        "caption": "SolGutt IMGM0134"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/meteora/Photos/SolGutt_IMGM0137.jpg",
+        "caption": "SolGutt IMGM0137"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/meteora/Photos/SolGutt_IMGM0139.jpg",
+        "caption": "SolGutt IMGM0139"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/meteora/Photos/SolGutt_IMGM0140.jpg",
+        "caption": "SolGutt IMGM0140"
+      },
+      {
+        "src": "Images/Collections/Greece/sub/meteora/Photos/SolGutt_IMGM0142.jpg",
+        "caption": "SolGutt IMGM0142"
       }
     ],
     "parent": "Greece"
